@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uji Coba TKA - UPT SD Negeri Bangilan 2 Tahun 2027</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Font khusus halaman awal sesuai permintaan */
+    .font-title-tka {
+      font-family: 'Arial Nova Cond', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    /* Tipografi visual soal: Arial 11pt */
+    .font-soal {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.6;
+    }
+
+    /* Sumber stimulus: Arial 8pt miring */
+    .font-sumber {
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      font-style: italic;
+    }
+
+    .font-sumber a {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+
+    /* Animasi halus untuk modal & notifikasi */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    /* Custom scrollbar rapi untuk panel navigasi soal */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Efek checkbox & radio kustom */
+    .option-card {
+      transition: all 0.15s ease-in-out;
+    }
+    .option-card:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. HALAMAN AWAL (LOGIN / IDENTITAS PESERTA)                           -->
+  <!-- ===================================================================== -->
+  <section id="login-screen" class="relative min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-blue-50 via-white to-sky-100">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-10 animate-fade-in">
+      <!-- Ikon / Badge Sekolah -->
+      <div class="flex justify-center mb-4">
+        <div class="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Judul Utama Rata Tengah dengan Font Arial Nova Cond -->
+      <div class="text-center font-title-tka mb-8 space-y-1">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-wide text-blue-900 uppercase">
+          UJI COBA TES KEMAMPUAN AKADEMIK (TKA)
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-wide text-blue-700 uppercase">
+          UPT SD NEGERI BANGILAN 2
+        </h2>
+        <p class="text-lg sm:text-xl font-semibold text-slate-600 uppercase">
+          TAHUN 2027
+        </p>
+      </div>
+
+      <!-- Pesan Peringatan Token Salah -->
+      <div id="token-error-box" class="hidden mb-5 p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-700 text-sm flex items-start gap-2.5 animate-fade-in" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0 mt-0.5 text-red-600" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M18 10A8 8 0 112 10a8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+        </svg>
+        <span id="token-error-text" class="font-medium">Maaf, token yang Anda masukkan salah. Silakan ulangi lagi</span>
+      </div>
+
+      <!-- Form Identitas Peserta -->
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="input-nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+          <input
+            type="text"
+            id="input-nama"
+            required
+            placeholder="Masukkan nama lengkap Anda"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-800"
+          >
+        </div>
+
+        <div>
+          <label for="input-nisn" class="block text-sm font-semibold text-slate-700 mb-1.5">NISN</label>
+          <input
+            type="text"
+            id="input-nisn"
+            required
+            inputmode="numeric"
+            placeholder="Masukkan NISN Anda"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-800"
+          >
+        </div>
+
+        <div>
+          <label for="input-token" class="block text-sm font-semibold text-slate-700 mb-1.5">Token Ujian</label>
+          <input
+            type="text"
+            id="input-token"
+            required
+            autocomplete="off"
+            placeholder="Masukkan token (contoh: YSLBS7)"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-800 uppercase tracking-widest font-semibold"
+          >
+        </div>
+
+        <button
+          type="submit"
+          class="w-full mt-2 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold shadow-md hover:shadow-lg transition cursor-pointer"
+        >
+          Masuk ke Ujian
+        </button>
+      </form>
+    </div>
+
+    <!-- Kredit di Pojok Kanan Bawah -->
+    <div class="fixed bottom-4 right-5 text-xs sm:text-sm font-medium text-slate-600 bg-white/80 backdrop-blur px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
+      Dibuat oleh : Dedy Triyono
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. POP-UP / MODAL PETUNJUK UJIAN                                      -->
+  <!-- ===================================================================== -->
+  <div id="instruction-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+      <!-- Header Modal -->
+      <div class="bg-blue-600 text-white px-6 py-4">
+        <h3 class="text-lg font-bold">Konfirmasi Data &amp; Petunjuk Pengerjaan</h3>
+      </div>
+
+      <!-- Isi Modal -->
+      <div class="p-6 space-y-5">
+        <!-- Ringkasan Identitas Peserta -->
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-1.5 text-sm">
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-600 font-medium">Nama Peserta</span>
+            <span id="modal-nama" class="font-bold text-slate-900 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-600 font-medium">NISN</span>
+            <span id="modal-nisn" class="font-bold text-slate-900 text-right">-</span>
+          </div>
+        </div>
+
+        <!-- Petunjuk -->
+        <div class="space-y-2.5 text-slate-700 text-sm sm:text-base">
+          <p class="font-semibold text-slate-900">Petunjuk:</p>
+          <ol class="list-[lower-alpha] list-inside space-y-2 pl-1">
+            <li>Soal terdiri dari 3 butir soal dengan waktu mengerjakan maksimal 7 menit</li>
+            <li>Periksa kembali jawaban anda. Pastikan Anda menjawab dengan benar</li>
+          </ol>
+          <p class="pt-2 font-bold text-blue-700 text-base">Selamat mengerjakan!</p>
+        </div>
+      </div>
+
+      <!-- Footer Modal dengan Tombol di Pojok Kanan Bawah -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button
+          id="btn-start-exam"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 active:bg-green-800 text-white font-semibold text-sm shadow-md transition cursor-pointer"
+        >
+          Saya mengerti, saya siap mengerjakan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. TAMPILAN UJIAN / SOAL                                              -->
+  <!-- ===================================================================== -->
+  <section id="exam-screen" class="hidden min-h-screen flex flex-col">
+    <!-- Header Sticky -->
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Info Judul & Peserta -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
+            TKA
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+              UPT SD Negeri Bangilan 2 — TKA 2027
+            </h1>
+            <p class="text-xs text-slate-500">
+              <span id="header-nama" class="font-semibold text-slate-700">-</span>
+              (<span id="header-nisn">-</span>)
+            </p>
+          </div>
+        </div>
+
+        <!-- Timer Hitung Mundur -->
+        <div class="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-xl shadow-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="text-xs text-slate-300 hidden sm:inline">Sisa Waktu:</span>
+          <span id="exam-timer" class="font-mono font-bold text-base tracking-wider">07:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama Grid (Soal di kiri, Navigasi 1-30 di kanan atas) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Kolom Kiri: Area Stimulus & Soal -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-5">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <!-- Bar Atas Kartu Soal -->
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="question-badge" class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold">
+                SOAL NO. 1
+              </span>
+              <span id="question-type-label" class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                Pilihan Ganda
+              </span>
+            </div>
+            <span id="save-indicator" class="text-xs font-medium text-emerald-600 flex items-center gap-1 opacity-0 transition-opacity duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              Tersimpan otomatis
+            </span>
+          </div>
+
+          <!-- Isi Kartu Soal -->
+          <div id="question-body" class="p-5 sm:p-7 space-y-6">
+            <!-- Konten soal aktif akan dirender oleh JavaScript di sini -->
+          </div>
+        </div>
+
+        <!-- Tombol Navigasi Bawah Soal: Lewati, Ragu-ragu, dan Selesai -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="btn-skip"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm transition cursor-pointer flex items-center gap-2"
+            >
+              <span>Lewati</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button
+              id="btn-doubt"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-semibold text-sm transition cursor-pointer flex items-center gap-2"
+            >
+              <span id="doubt-check-box" class="w-4 h-4 rounded border border-slate-700 bg-white inline-flex items-center justify-center text-xs font-bold"></span>
+              <span>Ragu-ragu</span>
+            </button>
+          </div>
+
+          <!-- Tombol Selesai (muncul pada soal terakhir / soal no. 3) -->
+          <button
+            id="btn-finish"
+            type="button"
+            class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm shadow-md transition cursor-pointer"
+          >
+            selesai
+          </button>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Menu Navigasi Nomor Soal 1 s.d. 30 -->
+      <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-800">Daftar Nomor Soal</h2>
+            <span class="text-xs text-slate-500">1 – 30</span>
+          </div>
+
+          <!-- Grid Tombol 1 - 30 -->
+          <div id="nav-grid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-2">
+            <!-- Tombol 1–30 akan dibuat oleh JS -->
+          </div>
+
+          <!-- Legenda Warna -->
+          <div class="mt-4 pt-3 border-t border-slate-200 grid grid-cols-2 gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-blue-600 inline-block"></span>
+              <span>Dibuka</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span>
+              <span>Sudah Dijawab</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-amber-300 inline-block"></span>
+              <span>Belum Dijawab</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-orange-500 inline-block"></span>
+              <span>Ragu-ragu</span>
+            </div>
+          </div>
+          <p class="mt-2.5 text-[11px] text-slate-400 leading-snug">
+            *Soal aktif pada uji coba ini adalah nomor 1–3. Nomor 4–30 disediakan sebagai placeholder navigasi.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. MODAL KONFIRMASI SELESAI                                           -->
+  <!-- ===================================================================== -->
+  <div id="confirm-finish-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4 animate-fade-in">
+      <h3 class="text-lg font-bold text-slate-900">Akhiri Uji Coba TKA?</h3>
+      <p class="text-sm text-slate-600">
+        Pastikan Anda telah memeriksa kembali seluruh jawaban pada soal nomor 1 sampai 3. Apakah Anda yakin ingin menyelesaikan ujian sekarang?
+      </p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button id="btn-cancel-finish" type="button" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold cursor-pointer">
+          Periksa Lagi
+        </button>
+        <button id="btn-confirm-finish" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer">
+          Ya, Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. HALAMAN AKHIR / HASIL NILAI                                        -->
+  <!-- ===================================================================== -->
+  <section id="result-screen" class="hidden min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-emerald-50 via-white to-blue-50">
+    <div class="w-full max-w-xl bg-white rounded-3xl shadow-xl border border-slate-200 p-8 sm:p-10 text-center space-y-5 animate-fade-in">
+      <!-- Ikon Piala / Sukses -->
+      <div class="mx-auto w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-11 h-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+
+      <!-- Teks Hasil Sesuai Spesifikasi -->
+      <div class="space-y-2">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-emerald-700 tracking-wide">
+          SELAMAT!
+        </h1>
+        <p class="text-base sm:text-lg text-slate-700 font-medium">
+          Anda telah menyelesaikan Uji Coba Tes Kemampuan Akademik (TKA)
+        </p>
+        <p class="text-sm sm:text-base text-slate-600 pt-2">
+          Nilai yang Anda dapatkan adalah
+        </p>
+      </div>
+
+      <!-- Kotak Nilai Besar -->
+      <div class="py-5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg">
+        <div id="final-score" class="text-5xl sm:text-6xl font-extrabold tracking-tight">
+          0.00
+        </div>
+        <div class="text-xs sm:text-sm text-blue-100 mt-1">
+          Jawaban Benar: <span id="final-correct-count" class="font-bold text-white">0</span> dari 3 soal aktif
+        </div>
+      </div>
+
+      <!-- Ringkasan Identitas -->
+      <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 text-sm text-slate-700 space-y-1">
+        <p>Nama: <span id="result-nama" class="font-bold text-slate-900">-</span></p>
+        <p>NISN: <span id="result-nisn" class="font-bold text-slate-900">-</span></p>
+      </div>
+
+      <!-- Tombol Ulangi -->
+      <div class="pt-2">
+        <button
+          id="btn-restart"
+          type="button"
+          class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Kembali ke Halaman Awal
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT UTAMA                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA KONFIGURASI & SOAL
+    // =========================================================================
+    const VALID_TOKEN = "YSLBS7";
+    const TOTAL_ACTIVE_QUESTIONS = 3;
+    const TOTAL_NAV_NUMBERS = 30;
+    const EXAM_DURATION_SECONDS = 7 * 60; // 7 menit
+
+    // Teks stimulus bersama untuk soal 1-3
+    const STIMULUS_HTML = `
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3 font-soal text-slate-800">
+        <h3 class="font-bold text-center text-slate-900 text-[12pt] mb-2">
+          Gunung Tangkuban Parahu: Pesona Alam dan Legenda Sangkuriang
+        </h3>
+        <p class="text-justify indent-6">
+          Gunung Tangkuban Parahu terletak di Jawa Barat. Gunung ini berada dekat Kota Bandung. Lokasinya berada di Kabupaten Subang. Gunung ini memiliki pemandangan sangat indah. Pepohonan pinus tumbuh di sekitarnya. Kebun teh menghiasi lereng gunung. Ketinggian gunung mencapai 2.086 meter.
+        </p>
+        <p class="text-justify indent-6">
+          Tangkuban Parahu termasuk gunung api aktif. Bentuk gunung ini menyerupai perahu terbalik. Gunung ini memiliki beberapa kawah. Kawah Ratu menjadi tujuan wisata populer. Kawah Upas juga menarik pengunjung. Kawah Domas memiliki keunikan tersendiri. Kawah merupakan cekungan bekas aktivitas gunung. Gunung ini menghasilkan gas belerang. Gas tersebut memiliki bau menyengat. Gunung ini pernah mengalami erupsi. Erupsi berarti letusan gunung berapi. Letusan terakhir tercatat tahun 2019.
+        </p>
+        <p class="text-justify indent-6">
+          Masyarakat mengenal legenda Sangkuriang. Cerita ini melibatkan tiga tokoh. Tokoh tersebut adalah Sangkuriang, Dayang Sumbi, dan Tumang. Dayang Sumbi memberikan sebuah syarat. Sangkuriang harus membuat perahu semalam. Syarat tersebut ternyata sulit dipenuhi. Sangkuriang gagal menyelesaikan pekerjaannya. Ia kemudian menendang perahu buatannya. Perahu itu terbalik dan menjadi gunung. Legenda ini menjadi cerita terkenal.
+        </p>
+        <p class="text-justify indent-6">
+          Gunung ini memiliki banyak manfaat. Wisatawan dapat menikmati keindahan alam. Pengunjung juga dapat belajar geologi. Kita harus menjaga kelestarian lingkungan. Kita juga harus mematuhi aturan keselamatan. Alam indah perlu kita lestarikan.
+        </p>
+        <div class="pt-2 text-right font-sumber text-slate-500">
+          Sumber stimulus: Naskah Uji Coba TKA UPT SD Negeri Bangilan 2
+        </div>
+      </div>
+    `;
+
+    // Daftar soal aktif (Nomor 1–3)
+    const QUESTIONS = [
+      {
+        number: 1,
+        type: "pg",
+        typeLabel: "Pilihan Ganda",
+        stem: "Berdasarkan teks deskripsi tersebut, kosakata khusus yang berkaitan dengan bidang pariwisata adalah ....",
+        instruction: "",
+        options: [
+          { key: "A", text: "wisatawan, pengunjung, dan tujuan wisata" },
+          { key: "B", text: "pepohonan, belerang, dan aktivitas gunung" },
+          { key: "C", text: "ketinggian, erupsi, dan cekungan kawah" },
+          { key: "D", text: "legenda, tokoh, dan peristiwa sejarah" }
+        ],
+        answer: "A"
+      },
+      {
+        number: 2,
+        type: "mcma",
+        typeLabel: "Pilihan Ganda Kompleks (MCMA)",
+        stem: "Berdasarkan paragraf kedua teks deskripsi tersebut, pernyataan yang sesuai dengan informasi dalam teks adalah ....",
+        instruction: "Pilihlah dua jawaban yang benar!",
+        options: [
+          { key: "A", text: "Gunung Tangkuban Parahu termasuk gunung api aktif dan memiliki beberapa kawah." },
+          { key: "B", text: "Kawah Ratu menjadi tujuan wisata populer dan Kawah Domas memiliki keunikan tersendiri." },
+          { key: "C", text: "Gunung Tangkuban Parahu memiliki ketinggian 2.086 meter dan berada di Kabupaten Subang." }
+        ],
+        answer: ["A", "B"]
+      },
+      {
+        number: 3,
+        type: "kategori",
+        typeLabel: "Pilihan Ganda Kompleks Model Kategori (Benar–Salah)",
+        stem: "Bacalah kembali teks deskripsi tersebut! Teks tersebut menggambarkan keindahan alam Gunung Tangkuban Parahu, aktivitas gunung berapi, dan legenda Sangkuriang. Berdasarkan isi teks, tentukan benar atau salah pernyataan berikut yang menunjukkan amanat atau pesan moral teks!",
+        instruction: "Klik kotak Benar atau Salah pada setiap pernyataan!",
+        statements: [
+          { id: 1, text: "Kita harus menjaga kelestarian alam agar keindahannya tetap terpelihara.", answer: "Benar" },
+          { id: 2, text: "Kita perlu mematuhi aturan keselamatan saat mengunjungi tempat wisata alam.", answer: "Benar" },
+          { id: 3, text: "Kita boleh mengabaikan aturan keselamatan ketika menikmati keindahan alam.", answer: "Salah" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE APLIKASI
+    // =========================================================================
+    let state = {
+      nama: "",
+      nisn: "",
+      currentQuestion: 1,
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      timerInterval: null,
+      // Jawaban tersimpan per nomor soal
+      answers: {
+        1: null,       // string: "A"|"B"|"C"|"D"
+        2: [],         // array: ["A", "B"]
+        3: {}          // object: { 1: "Benar", 2: "Benar", 3: "Salah" }
+      },
+      // Status ragu-ragu per nomor soal
+      doubtful: {}
+    };
+
+    // =========================================================================
+    // 3. AUDIO PERINGATAN TOKEN SALAH (Web Audio API)
+    // =========================================================================
+    function playErrorSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // Nada pertama (lebih tinggi)
+        const osc1 = ctx.createOscillator();
+        const gain1 = ctx.createGain();
+        osc1.type = "triangle";
+        osc1.frequency.setValueAtTime(320, now);
+        gain1.gain.setValueAtTime(0.18, now);
+        gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc1.connect(gain1);
+        gain1.connect(ctx.destination);
+        osc1.start(now);
+        osc1.stop(now + 0.18);
+
+        // Nada kedua (lebih rendah - efek peringatan)
+        const osc2 = ctx.createOscillator();
+        const gain2 = ctx.createGain();
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(220, now + 0.18);
+        gain2.gain.setValueAtTime(0.18, now + 0.18);
+        gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        osc2.connect(gain2);
+        gain2.connect(ctx.destination);
+        osc2.start(now + 0.18);
+        osc2.stop(now + 0.42);
+      } catch (e) {
+        // Abaikan jika browser memblokir autoplay audio
+      }
+    }
+
+    // =========================================================================
+    // 4. REFERENSI ELEMEN DOM
+    // =========================================================================
+    const loginScreen = document.getElementById("login-screen");
+    const loginForm = document.getElementById("login-form");
+    const inputNama = document.getElementById("input-nama");
+    const inputNisn = document.getElementById("input-nisn");
+    const inputToken = document.getElementById("input-token");
+    const tokenErrorBox = document.getElementById("token-error-box");
+
+    const instructionModal = document.getElementById("instruction-modal");
+    const modalNama = document.getElementById("modal-nama");
+    const modalNisn = document.getElementById("modal-nisn");
+    const btnStartExam = document.getElementById("btn-start-exam");
+
+    const examScreen = document.getElementById("exam-screen");
+    const headerNama = document.getElementById("header-nama");
+    const headerNisn = document.getElementById("header-nisn");
+    const examTimer = document.getElementById("exam-timer");
+    const questionBadge = document.getElementById("question-badge");
+    const questionTypeLabel = document.getElementById("question-type-label");
+    const questionBody = document.getElementById("question-body");
+    const saveIndicator = document.getElementById("save-indicator");
+    const navGrid = document.getElementById("nav-grid");
+
+    const btnSkip = document.getElementById("btn-skip");
+    const btnDoubt = document.getElementById("btn-doubt");
+    const doubtCheckBox = document.getElementById("doubt-check-box");
+    const btnFinish = document.getElementById("btn-finish");
+
+    const confirmFinishModal = document.getElementById("confirm-finish-modal");
+    const btnCancelFinish = document.getElementById("btn-cancel-finish");
+    const btnConfirmFinish = document.getElementById("btn-confirm-finish");
+
+    const resultScreen = document.getElementById("result-screen");
+    const finalScore = document.getElementById("final-score");
+    const finalCorrectCount = document.getElementById("final-correct-count");
+    const resultNama = document.getElementById("result-nama");
+    const resultNisn = document.getElementById("result-nisn");
+    const btnRestart = document.getElementById("btn-restart");
+
+    // =========================================================================
+    // 5. LOGIKA LOGIN & VALIDASI TOKEN
+    // =========================================================================
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nama = inputNama.value.trim();
+      const nisn = inputNisn.value.trim();
+      const token = inputToken.value.trim().toUpperCase();
+
+      if (token !== VALID_TOKEN) {
+        tokenErrorBox.classList.remove("hidden");
+        playErrorSound();
+        inputToken.focus();
+        inputToken.select();
+        return;
+      }
+
+      tokenErrorBox.classList.add("hidden");
+      state.nama = nama;
+      state.nisn = nisn;
+
+      // Isi modal petunjuk
+      modalNama.textContent = nama;
+      modalNisn.textContent = nisn;
+      instructionModal.classList.remove("hidden");
+    });
+
+    // Sembunyikan pesan error saat user mengetik ulang token
+    inputToken.addEventListener("input", () => {
+      tokenErrorBox.classList.add("hidden");
+    });
+
+    // =========================================================================
+    // 6. MULAI UJIAN & TIMER
+    // =========================================================================
+    btnStartExam.addEventListener("click", () => {
+      instructionModal.classList.add("hidden");
+      loginScreen.classList.add("hidden");
+      examScreen.classList.remove("hidden");
+
+      headerNama.textContent = state.nama;
+      headerNisn.textContent = state.nisn;
+
+      state.currentQuestion = 1;
+      renderNavGrid();
+      renderQuestion(1);
+      startTimer();
+    });
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        state.remainingSeconds--;
+        updateTimerDisplay();
+        if (state.remainingSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, state.remainingSeconds) / 60);
+      const s = Math.max(0, state.remainingSeconds) % 60;
+      examTimer.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      if (state.remainingSeconds <= 60) {
+        examTimer.classList.add("text-red-400");
+      } else {
+        examTimer.classList.remove("text-red-400");
+      }
+    }
+
+    // =========================================================================
+    // 7. CEK STATUS TERJAWAB & INDIKATOR SIMPAN
+    // =========================================================================
+    function isQuestionAnswered(num) {
+      if (num === 1) return state.answers[1] !== null;
+      if (num === 2) return Array.isArray(state.answers[2]) && state.answers[2].length > 0;
+      if (num === 3) {
+        const ans = state.answers[3] || {};
+        return Object.keys(ans).length === 3;
+      }
+      return false;
+    }
+
+    let saveTimeout = null;
+    function flashSaveIndicator() {
+      saveIndicator.classList.remove("opacity-0");
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        saveIndicator.classList.add("opacity-0");
+      }, 1200);
+    }
+
+    // =========================================================================
+    // 8. RENDER NAVIGASI NOMOR 1 s.d. 30
+    // =========================================================================
+    function renderNavGrid() {
+      navGrid.innerHTML = "";
+      for (let i = 1; i <= TOTAL_NAV_NUMBERS; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = i;
+
+        const isCurrent = state.currentQuestion === i;
+        const isDoubt = !!state.doubtful[i];
+        const isAnswered = isQuestionAnswered(i);
+
+        let colorClass = "bg-amber-300 text-slate-900 hover:bg-amber-400 border-amber-400"; // belum dikerjakan
+        if (isCurrent) {
+          colorClass = "bg-blue-600 text-white border-blue-800 ring-2 ring-blue-300"; // sedang dibuka
+        } else if (isDoubt) {
+          colorClass = "bg-orange-500 text-white border-orange-600 hover:bg-orange-600"; // ragu-ragu
+        } else if (isAnswered) {
+          colorClass = "bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600"; // sudah dijawab
+        }
+
+        btn.className = `h-10 rounded-lg border font-bold text-sm transition cursor-pointer flex items-center justify-center ${colorClass}`;
+        btn.addEventListener("click", () => {
+          state.currentQuestion = i;
+          renderNavGrid();
+          renderQuestion(i);
+        });
+        navGrid.appendChild(btn);
+      }
+    }
+
+    // =========================================================================
+    // 9. RENDER SOAL
+    // =========================================================================
+    function renderQuestion(num) {
+      questionBadge.textContent = `SOAL NO. ${num}`;
+
+      // Tampilkan tombol Selesai hanya di soal terakhir (No. 3)
+      if (num === TOTAL_ACTIVE_QUESTIONS) {
+        btnFinish.classList.remove("hidden");
+      } else {
+        btnFinish.classList.add("hidden");
+      }
+
+      // Perbarui status tombol Ragu-ragu
+      const isDoubt = !!state.doubtful[num];
+      doubtCheckBox.textContent = isDoubt ? "✓" : "";
+      if (isDoubt) {
+        btnDoubt.classList.add("bg-orange-500", "text-white", "hover:bg-orange-600");
+        btnDoubt.classList.remove("bg-amber-400", "text-slate-900", "hover:bg-amber-500");
+      } else {
+        btnDoubt.classList.remove("bg-orange-500", "text-white", "hover:bg-orange-600");
+        btnDoubt.classList.add("bg-amber-400", "text-slate-900", "hover:bg-amber-500");
+      }
+
+      // Placeholder untuk soal nomor 4–30
+      if (num > TOTAL_ACTIVE_QUESTIONS) {
+        questionTypeLabel.textContent = "Placeholder";
+        questionBody.innerHTML = `
+          <div class="py-12 text-center space-y-3">
+            <div class="mx-auto w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl">
+              !
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">Soal Nomor ${num} Belum Tersedia</h3>
+            <p class="font-soal text-slate-600 max-w-md mx-auto">
+              Pada uji coba ini, butir soal yang aktif adalah nomor <strong>1 sampai 3</strong>. Silakan kembali ke nomor 1–3 untuk mengerjakan dan menyelesaikan ujian.
+            </p>
+            <div class="pt-2">
+              <button type="button" onclick="goToQuestion(1)" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold cursor-pointer">
+                Kembali ke Soal No. 1
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = QUESTIONS[num - 1];
+      questionTypeLabel.textContent = q.typeLabel;
+
+      let optionsHtml = "";
+
+      // A. Tipe Pilihan Ganda (Lingkaran berisi huruf A/B/C/D)
+      if (q.type === "pg") {
+        const selected = state.answers[1];
+        optionsHtml = `
+          <div class="space-y-3 pt-2">
+            ${q.options.map(opt => {
+              const active = selected === opt.key;
+              return `
+                <button
+                  type="button"
+                  onclick="selectPG('${opt.key}')"
+                  class="option-card w-full text-left flex items-center gap-3.5 p-3.5 rounded-xl border ${active ? "bg-blue-50 border-blue-600 ring-1 ring-blue-500" : "bg-white border-slate-300 hover:bg-slate-50"} cursor-pointer"
+                >
+                  <span class="w-8 h-8 rounded-full border-2 flex items-center justify-center font-bold text-sm shrink-0 ${active ? "bg-blue-600 border-blue-600 text-white" : "bg-white border-slate-400 text-slate-700"}">
+                    ${opt.key}
+                  </span>
+                  <span class="font-soal text-slate-800">${opt.text}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      // B. Tipe MCMA (Kotak Checkbox yang memunculkan centang)
+      if (q.type === "mcma") {
+        const selectedArr = state.answers[2] || [];
+        optionsHtml = `
+          <div class="space-y-3 pt-2">
+            ${q.options.map(opt => {
+              const active = selectedArr.includes(opt.key);
+              return `
+                <button
+                  type="button"
+                  onclick="toggleMCMA('${opt.key}')"
+                  class="option-card w-full text-left flex items-center gap-3.5 p-3.5 rounded-xl border ${active ? "bg-blue-50 border-blue-600 ring-1 ring-blue-500" : "bg-white border-slate-300 hover:bg-slate-50"} cursor-pointer"
+                >
+                  <span class="w-7 h-7 rounded-md border-2 flex items-center justify-center font-bold text-base shrink-0 ${active ? "bg-blue-600 border-blue-600 text-white" : "bg-white border-slate-400 text-transparent"}">
+                    ✓
+                  </span>
+                  <span class="font-soal text-slate-800"><strong>${opt.key}.</strong> ${opt.text}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      // C. Tipe Kategori (Tabel 3 kolom: Pernyataan, Benar, Salah)
+      if (q.type === "kategori") {
+        const ansObj = state.answers[3] || {};
+        optionsHtml = `
+          <div class="overflow-x-auto pt-2">
+            <table class="w-full border-collapse border border-slate-300 rounded-xl overflow-hidden font-soal">
+              <thead>
+                <tr class="bg-blue-600 text-white">
+                  <th class="border border-slate-300 px-4 py-3 text-left font-bold">Pernyataan</th>
+                  <th class="border border-slate-300 px-4 py-3 text-center font-bold w-24 sm:w-28">Benar</th>
+                  <th class="border border-slate-300 px-4 py-3 text-center font-bold w-24 sm:w-28">Salah</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${q.statements.map((st, idx) => {
+                  const val = ansObj[st.id];
+                  const isTrue = val === "Benar";
+                  const isFalse = val === "Salah";
+                  return `
+                    <tr class="${idx % 2 === 0 ? "bg-white" : "bg-slate-50"}">
+                      <td class="border border-slate-300 px-4 py-3 text-slate-800">
+                        ${st.id}. ${st.text}
+                      </td>
+                      <td class="border border-slate-300 px-2 py-3 text-center">
+                        <button
+                          type="button"
+                          onclick="selectKategori(${st.id}, 'Benar')"
+                          class="mx-auto w-8 h-8 rounded-md border-2 flex items-center justify-center font-bold text-base cursor-pointer transition ${isTrue ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white border-slate-400 text-transparent hover:border-emerald-500"}"
+                          aria-label="Benar untuk pernyataan ${st.id}"
+                        >✓</button>
+                      </td>
+                      <td class="border border-slate-300 px-2 py-3 text-center">
+                        <button
+                          type="button"
+                          onclick="selectKategori(${st.id}, 'Salah')"
+                          class="mx-auto w-8 h-8 rounded-md border-2 flex items-center justify-center font-bold text-base cursor-pointer transition ${isFalse ? "bg-red-600 border-red-600 text-white" : "bg-white border-slate-400 text-transparent hover:border-red-500"}"
+                          aria-label="Salah untuk pernyataan ${st.id}"
+                        >✓</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      questionBody.innerHTML = `
+        ${STIMULUS_HTML}
+        <div class="space-y-2.5 pt-2">
+          <p class="font-soal text-slate-900 font-semibold">${q.stem}</p>
+          ${q.instruction ? `<p class="font-soal text-blue-700 font-bold">${q.instruction}</p>` : ""}
+        </div>
+        ${optionsHtml}
+      `;
+    }
+
+    // =========================================================================
+    // 10. HANDLER PILIHAN JAWABAN (AUTO-SAVE)
+    // =========================================================================
+    window.goToQuestion = function (num) {
+      state.currentQuestion = num;
+      renderNavGrid();
+      renderQuestion(num);
+    };
+
+    window.selectPG = function (key) {
+      state.answers[1] = key;
+      flashSaveIndicator();
+      renderQuestion(1);
+      renderNavGrid();
+    };
+
+    window.toggleMCMA = function (key) {
+      const current = state.answers[2] || [];
+      if (current.includes(key)) {
+        state.answers[2] = current.filter(k => k !== key);
+      } else {
+        state.answers[2] = [...current, key];
+      }
+      flashSaveIndicator();
+      renderQuestion(2);
+      renderNavGrid();
+    };
+
+    window.selectKategori = function (stmtId, choice) {
+      state.answers[3][stmtId] = choice;
+      flashSaveIndicator();
+      renderQuestion(3);
+      renderNavGrid();
+    };
+
+    // =========================================================================
+    // 11. TOMBOL LEWATI, RAGU-RAGU, DAN SELESAI
+    // =========================================================================
+    btnSkip.addEventListener("click", () => {
+      if (state.currentQuestion < TOTAL_ACTIVE_QUESTIONS) {
+        state.currentQuestion++;
+      } else {
+        state.currentQuestion = 1;
+      }
+      renderNavGrid();
+      renderQuestion(state.currentQuestion);
+    });
+
+    btnDoubt.addEventListener("click", () => {
+      const num = state.currentQuestion;
+      state.doubtful[num] = !state.doubtful[num];
+      renderNavGrid();
+      renderQuestion(num);
+    });
+
+    btnFinish.addEventListener("click", () => {
+      confirmFinishModal.classList.remove("hidden");
+    });
+
+    btnCancelFinish.addEventListener("click", () => {
+      confirmFinishModal.classList.add("hidden");
+    });
+
+    btnConfirmFinish.addEventListener("click", () => {
+      confirmFinishModal.classList.add("hidden");
+      finishExam();
+    });
+
+    // =========================================================================
+    // 12. PERHITUNGAN NILAI & HALAMAN HASIL
+    // =========================================================================
+    function finishExam() {
+      clearInterval(state.timerInterval);
+
+      let correctCount = 0;
+
+      // Soal 1 (Pilihan Ganda): Kunci A
+      if (state.answers[1] === "A") {
+        correctCount += 1;
+      }
+
+      // Soal 2 (MCMA): Kunci tepat A dan B
+      const ans2 = (state.answers[2] || []).slice().sort().join(",");
+      if (ans2 === "A,B") {
+        correctCount += 1;
+      }
+
+      // Soal 3 (Kategori): Ketiga pernyataan harus benar semua (Benar, Benar, Salah)
+      const ans3 = state.answers[3] || {};
+      if (ans3[1] === "Benar" && ans3[2] === "Benar" && ans3[3] === "Salah") {
+        correctCount += 1;
+      }
+
+      const score = (correctCount * 100) / 3;
+
+      finalScore.textContent = score.toFixed(2);
+      finalCorrectCount.textContent = correctCount;
+      resultNama.textContent = state.nama;
+      resultNisn.textContent = state.nisn;
+
+      examScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+    }
+
+    // Kembali ke halaman awal
+    btnRestart.addEventListener("click", () => {
+      state = {
+        nama: "",
+        nisn: "",
+        currentQuestion: 1,
+        remainingSeconds: EXAM_DURATION_SECONDS,
+        timerInterval: null,
+        answers: { 1: null, 2: [], 3: {} },
+        doubtful: {}
+      };
+      loginForm.reset();
+      tokenErrorBox.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
